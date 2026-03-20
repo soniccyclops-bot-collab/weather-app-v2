@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App V2</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app" id="app">
+        <!-- Loading state -->
+        <div class="loading-screen" id="loading">
+            <div class="loading-spinner"></div>
+            <p>Loading Weather App...</p>
+        </div>
+
+        <!-- Authentication interface -->
+        <div class="auth-container" id="authContainer" style="display: none;">
+            <div class="auth-card">
+                <h1 class="app-title">Weather App V2</h1>
+                <p class="app-subtitle">Built with wisdom from programming masters</p>
+                
+                <div class="tab-navigation">
+                    <button class="tab-btn active" data-tab="login" id="loginTab">Sign In</button>
+                    <button class="tab-btn" data-tab="register" id="registerTab">Register</button>
+                </div>
+
+                <!-- Login Form -->
+                <form class="auth-form" id="loginForm">
+                    <h2>Welcome Back</h2>
+                    <div class="field-group">
+                        <label for="loginUsername">Username</label>
+                        <input type="text" id="loginUsername" name="username" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Sign In</button>
+                </form>
+
+                <!-- Register Form -->
+                <form class="auth-form hidden" id="registerForm">
+                    <h2>Create Account</h2>
+                    <div class="field-group">
+                        <label for="registerUsername">Username</label>
+                        <input type="text" id="registerUsername" name="username" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div class="dashboard" id="dashboard" style="display: none;">
+            <header class="dashboard-header">
+                <h1>Weather Dashboard</h1>
+                <div class="header-actions">
+                    <span class="user-info" id="userInfo">Welcome, User</span>
+                    <button class="btn btn-secondary" id="logoutBtn">Sign Out</button>
+                </div>
+            </header>
+
+            <main class="dashboard-main">
+                <!-- Weather Search Section -->
+                <section class="search-section">
+                    <h2>Search Weather</h2>
+                    <form class="search-form" id="searchForm">
+                        <div class="search-input-group">
+                            <input type="text" id="searchInput" placeholder="Enter city name..." required>
+                            <button type="submit" class="btn btn-primary" id="searchBtn">
+                                <span class="btn-text">Search</span>
+                                <span class="btn-loading" style="display: none;">Searching...</span>
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Current Weather Display -->
+                <section class="weather-display" id="weatherDisplay" style="display: none;">
+                    <div class="weather-card">
+                        <div class="weather-header">
+                            <h3 id="weatherLocation">Location</h3>
+                            <button class="btn btn-secondary btn-small" id="saveLocationBtn">
+                                Save Location
+                            </button>
+                        </div>
+                        <div class="weather-content">
+                            <div class="weather-primary">
+                                <img id="weatherIcon" src="" alt="Weather icon" class="weather-icon">
+                                <div class="temperature-display">
+                                    <span class="temperature" id="temperature">0</span>
+                                    <span class="temperature-unit">°C</span>
+                                </div>
+                                <div class="weather-category" id="weatherCategory">mild</div>
+                            </div>
+                            <div class="weather-details">
+                                <p class="weather-description" id="weatherDescription">Clear sky</p>
+                                <div class="weather-stats">
+                                    <div class="stat">
+                                        <span class="stat-label">Humidity</span>
+                                        <span class="stat-value" id="humidity">0%</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-label">Wind</span>
+                                        <span class="stat-value" id="windSpeed">0 m/s</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-label">Pressure</span>
+                                        <span class="stat-value" id="pressure">0 hPa</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Saved Locations -->
+                <section class="saved-locations">
+                    <h2>Saved Locations</h2>
+                    <div class="locations-container" id="locationsContainer">
+                        <div class="empty-state" id="emptyState">
+                            <p>No saved locations yet.</p>
+                            <p>Search for weather and save your favorite places!</p>
+                        </div>
+                        <div class="locations-grid" id="locationsGrid"></div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Notification System -->
+        <div class="notifications" id="notifications"></div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
